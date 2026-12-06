@@ -2,7 +2,7 @@
 
 ## What this repository contains
 
-A curated public engineering interpretation of a larger private behavioral audit. It does **not** contain raw chats, personal names, private brand projects, private audio or personal memory exports.
+A curated public engineering interpretation of a larger private behavioral audit. It does **not** contain private source material, identifiable information or recordings.
 
 ## Epistemic status
 
