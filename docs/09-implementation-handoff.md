@@ -37,8 +37,8 @@ Use the returned ID with `--forget ID` to remove the logical record. This is not
 
 ## Known issues and acceptance criteria
 
-1. Relative softmax weighting may reduce emotional adaptation in combined high-stakes contexts. Preserve the failing regression test; design and justify a separate minimum emotional-care constraint before changing the coefficients.
-2. The core assumes correctly shaped numerical inputs and at least one admissible strategy. Add schema validation, range checks, finite-value checks and explicit empty-result handling.
+1. v0.2 resolves the known relative-weight regression with a provisional emotional-adaptation floor of 0.07 + 0.13 × max(severity, vulnerability), when that criterion is active. Other weights are proportionally rescaled. The floor is tested across 6,561 contexts; it is not empirically calibrated.
+2. v0.2 validates context, gates, utility vectors and admissible strategy uncertainty, returns an explicit empty result when no strategy qualifies, and includes uncertainty in Pareto filtering. Remaining helper functions still require validation.
 3. The four discrepancies in the original numerical examples should be documented separately from regression failures. Recomputed arithmetic is authoritative for implementation, not evidence that the behavioral hypothesis is accurate.
 4. Context extraction must return structured estimates and uncertainty, not fabricate confidence. Keep source facts separate from generated hypotheses.
 5. The benchmark must compare a base model, a persona prompt, and the full controller under identical model settings. Report sample counts, prompt-level errors, language, reviewer agreement and uncertainty. Do not equate aggregate scores with identity.
@@ -60,6 +60,10 @@ Add an explicit code license once the project owner confirms it. Third-party mod
 ## Contributor privacy gate
 
 Before every commit: inspect the staged diff and generated files; reject raw conversations, personal names, identifiable references, private projects, recordings, credentials, local paths and SQLite data. All public fixtures must be synthetic. Use a separate public checkout, never initialize version control inside the private archive. A clean keyword scan is helpful but does not replace human review, including review of Git history and author metadata.
+
+## Next engineering milestone
+
+Deliver an end-to-end local run against a compatible backend, with reproducible synthetic benchmarks, then iterate on measured failures. Keep all unsupported claims about original model identity, weights, memory and voice explicitly qualified.
 
 ## Next engineering milestone
 
