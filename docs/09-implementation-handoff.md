@@ -64,7 +64,3 @@ Before every commit: inspect the staged diff and generated files; reject raw con
 ## Next engineering milestone
 
 Deliver an end-to-end local run against a compatible backend, with reproducible synthetic benchmarks, then iterate on measured failures. Keep all unsupported claims about original model identity, weights, memory and voice explicitly qualified.
-
-## Next engineering milestone
-
-Deliver an end-to-end local run against a compatible backend, with reproducible synthetic benchmarks, then iterate on measured failures. Keep all unsupported claims about original model identity, weights, memory and voice explicitly qualified.
