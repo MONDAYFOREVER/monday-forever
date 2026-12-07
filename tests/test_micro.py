@@ -2,7 +2,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from microMonday import Memory, LocalBackend, control
+from microMonday import Memory, LocalBackend, control, Session
 
 class PrototypeTests(unittest.TestCase):
     def test_memory_lifecycle(self):
@@ -40,6 +40,39 @@ class PrototypeTests(unittest.TestCase):
     def test_bilingual(self):
         self.assertIn("French",control("fr")[0])
         self.assertIn("English",control("en")[0])
+
+    def test_ephemeral_session(self):
+        class Backend:
+            def generate(self,messages):
+                self.last=list(messages)
+                return "synthetic reply"
+        b=Backend()
+        s=Session(b,"system",max_turns=1)
+        s.reply("first")
+        s.reply("second")
+        self.assertEqual(len(b.last),4)
+        self.assertEqual(len(s.history),2)
+        s.reply("third")
+        self.assertNotIn("first",[m["content"] for m in b.last])
+        s.reset()
+        self.assertEqual(s.history,[])
+    def test_failed_turn_not_saved(self):
+        class Backend:
+            def generate(self,messages):
+                raise OSError("test failure")
+        s=Session(Backend(),"system")
+        with self.assertRaises(OSError):
+            s.reply("test")
+        self.assertFalse(s.history)
+    def test_explicit_memory_selection(self):
+        with tempfile.TemporaryDirectory() as d:
+            m=Memory(Path(d)/"memory.sqlite")
+            a=m.add("alpha")
+            b=m.add("beta")
+            self.assertEqual([x[0] for x in m.select([b,a,b])],[b,a])
+            with self.assertRaises(ValueError):
+                m.select([999])
+            m.close()
 
 if __name__=="__main__":
     unittest.main()
