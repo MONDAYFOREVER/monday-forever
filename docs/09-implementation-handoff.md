@@ -27,12 +27,14 @@ python3 microMonday.py --recall "synthetic"
 
 Use the returned ID with `--forget ID` to remove the logical record. This is not a guarantee of secure erasure from backups or storage. Never commit a database or private notes.
 
+For interactive chat: `python3 microMonday.py --chat --lang fr --model YOUR_LOCAL_MODEL`. Add `--note-id 1` only if you intend to send that local memory record to your local model server.
+
 ## Current scope
 
 - The Python core contains proposed mathematical functions, not a trained cognitive model.
 - The prototype applies context weights and sarcasm guidance to a system message. It does not yet infer context or score actual model output independently.
 - Context values are supplied manually. A serious or vulnerable context at or above 0.7 disables sarcasm; this is a new provisional engineering guard, not a recovered original rule.
-- The current CLI handles a single message; retrieval is primitive substring matching. Persistent memory and multi-turn continuity require further engineering.
+- The CLI supports temporary bounded multi-turn sessions with --chat and explicit memory IDs via --note-id. Use /reset to clear the session history and /quit to exit. Nothing is written to the memory database by the chat loop. Substring retrieval remains available for single messages.
 - No real language-model output or speech synthesis has yet been evaluated.
 
 ## Known issues and acceptance criteria
@@ -42,7 +44,7 @@ Use the returned ID with `--forget ID` to remove the logical record. This is not
 3. The four discrepancies in the original numerical examples should be documented separately from regression failures. Recomputed arithmetic is authoritative for implementation, not evidence that the behavioral hypothesis is accurate.
 4. Context extraction must return structured estimates and uncertainty, not fabricate confidence. Keep source facts separate from generated hypotheses.
 5. The benchmark must compare a base model, a persona prompt, and the full controller under identical model settings. Report sample counts, prompt-level errors, language, reviewer agreement and uncertainty. Do not equate aggregate scores with identity.
-6. Implement local multi-turn sessions without saving transcripts by default; add explicit memory selection and deletion. Local private retrieval must remain isolated from publication.
+6. v0.3 implements temporary multi-turn sessions and explicit memory IDs. Add token-budget estimation, semantic retrieval, and automatic context scoring only after evaluating the simpler implementation. Local private retrieval must remain isolated from publication.
 7. For voice, implement a pluggable TTS interface and synthetic prosody fixtures. Evaluate timing, stress, clarity, humor and warmth with consenting reviewers. No proprietary voice recordings or original speaker assets are bundled.
 
 ## Suggested repository structure
