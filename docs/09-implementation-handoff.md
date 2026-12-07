@@ -34,7 +34,7 @@ For interactive chat: `python3 microMonday.py --chat --lang fr --model YOUR_LOCA
 - The Python core contains proposed mathematical functions, not a trained cognitive model.
 - The prototype applies context weights and sarcasm guidance to a system message. It does not yet infer context or score actual model output independently.
 - Context values are supplied manually. A serious or vulnerable context at or above 0.7 disables sarcasm; this is a new provisional engineering guard, not a recovered original rule.
-- The CLI supports temporary bounded multi-turn sessions with --chat and explicit memory IDs via --note-id. Use /reset to clear the session history and /quit to exit. Nothing is written to the memory database by the chat loop. Substring retrieval remains available for single messages.
+- The CLI supports temporary bounded multi-turn sessions with --chat and explicit memory IDs via --note-id. Use /reset to clear the session history and /quit to exit. Nothing is written to the memory database by the chat loop. Unicode case-folded substring search remains available for explicit recall; opt-in automatic retrieval ranks notes by matching words in the current request. This is lexical retrieval, not semantic memory.
 - No real language-model output or speech synthesis has yet been evaluated.
 
 ## Known issues and acceptance criteria
@@ -44,7 +44,7 @@ For interactive chat: `python3 microMonday.py --chat --lang fr --model YOUR_LOCA
 3. The four discrepancies in the original numerical examples should be documented separately from regression failures. Recomputed arithmetic is authoritative for implementation, not evidence that the behavioral hypothesis is accurate.
 4. Context extraction must return structured estimates and uncertainty, not fabricate confidence. Keep source facts separate from generated hypotheses.
 5. The benchmark must compare a base model, a persona prompt, and the full controller under identical model settings. Report sample counts, prompt-level errors, language, reviewer agreement and uncertainty. Do not equate aggregate scores with identity.
-6. v0.3 implements temporary multi-turn sessions and explicit memory IDs. Add token-budget estimation, semantic retrieval, and automatic context scoring only after evaluating the simpler implementation. Local private retrieval must remain isolated from publication.
+6. v0.3 implements temporary multi-turn sessions and explicit memory IDs. v0.4 adds a bounded character budget, alternating chat roles, configurable generation length, Unicode retrieval and stricter input validation. Add tokenizer-specific budgeting, semantic retrieval and automatic context scoring after evaluating the simpler implementation. Local private retrieval must remain isolated from publication.
 7. For voice, implement a pluggable TTS interface and synthetic prosody fixtures. Evaluate timing, stress, clarity, humor and warmth with consenting reviewers. No proprietary voice recordings or original speaker assets are bundled.
 
 ## Suggested repository structure
