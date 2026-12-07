@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.sqlite*
+*.db
+*.jsonl
+*.safetensors
+*.gguf
+*.bin
+*.wav
+*.mp3
+private/
+archives/
